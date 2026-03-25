@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            padding: 40px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        
+        h2 {
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #111827;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #1f2937;
+            text-align: left;
+        }
+        
+        th {
+            background: #1f2937;
+        }
+        
+        button {
+            background: #ef4444;
+            border: none;
+            padding: 6px 10px;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .clear-btn {
+            background: #10b981;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <div class="top-bar">
+            <h2>Admin Dashboard</h2>
+            <button class="clear-btn" onclick="clearData()">Clear All</button>
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="data">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <script>
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        function loadData() {
+
+            let table = "";
+
+            users.forEach((u, index) => {
+
+                table += `
+<tr>
+<td>${u.name}</td>
+<td>${u.email}</td>
+<td>${u.phone}</td>
+<td>${u.time}</td>
+<td>
+<button onclick="deleteUser(${index})">Delete</button>
+</td>
+</tr>
+`;
+
+            });
+
+            document.getElementById("data").innerHTML = table;
+
+        }
+
+        function deleteUser(index) {
+
+            users.splice(index, 1);
+
+            localStorage.setItem("users", JSON.stringify(users));
+
+            loadData();
+
+        }
+
+        function clearData() {
+
+            localStorage.removeItem("users");
+
+            users = [];
+
+            loadData();
+
+        }
+
+        loadData();
+    </script>
+
+</body>
+
+</html>
